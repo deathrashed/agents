@@ -69,6 +69,8 @@ When designing SVGs/GIF/WebP, **never default to generic AI decorative graphics*
 
 **Quality gate:** Is the main message visible without animation? Are labels sourced from code/docs? Does any element move without communicating state or flow? Is the composition recognisably specific to this project? Is the result legible at 375px? If any answer fails, revise or omit the animation.
 
+For a visual refresh, see [Evidence Panels](references/evidence-panels.md) for a measured before/after, a labelled screenshot, a workflow with multiple paths, and an optional attribution signature. Put each visual beside the section it explains. Add an attribution link only when the owner asks for it.
+
 ## ShieldCN visual design system (expanded)
 
 This skill is not limited to badges. When the task involves README visual identity,
@@ -347,6 +349,7 @@ nothing to look at is a finding in its own right.
 Read only the references you need:
 
 - `references/section-menu.md`: section catalogue with snippets and when to use each
+- `references/evidence-panels.md`: reproduce a before/after, annotate real output, map workflow choices, and add requested attribution
 - `references/formatting.md`: badge rows, dropdown and alert patterns, spacing, colour harmony, accessibility (read every time)
 - `references/structure-and-links.md`: section design, anchor rules that actually resolve, nav bar, internal/external links, GitHub syntax most READMEs skip (`kbd`, footnotes, math, task lists), diffusion (read every time)
 - `references/shieldcn-recipes.md`: top-block template, adaptive badges, headers, palette (read before any badge or header)
@@ -420,7 +423,7 @@ The validator can't judge appearance. Render the page and look at it before
 calling it done:
 
 ```bash
-gh api markdown -f text=@README.md -f mode=gfm -f context=OWNER/REPO > /tmp/readme.html
+gh api markdown -F text=@README.md -f mode=gfm -f context=OWNER/REPO > /tmp/readme.html
 ```
 
 Open it (or the repo page) in a browser, check light and dark themes when

@@ -1,0 +1,22 @@
+{
+  "name": "cmux",
+  "version": "0.1.0",
+  "description": "8 skills: cmux terminal multiplexer: workspaces, browser, markdown, settings, keyboard shortcuts, customization and diagnostics",
+  "author": {
+    "name": "rd"
+  },
+  "keywords": [
+    "cmux",
+    "terminal"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "cmux",
+    "shortDescription": "cmux terminal multiplexer: workspaces, browser, markdown, settings, keyboard sho",
+    "developerName": "rd",
+    "category": "Developer Tools",
+    "capabilities": [
+      "skills"
+    ]
+  }
+}

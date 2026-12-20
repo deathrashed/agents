@@ -2,7 +2,9 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "rd",
   "description": "rd's own plugins plus pointers to loose single-plugin GitHub repos",
-  "owner": { "name": "rd" },
+  "owner": {
+    "name": "rd"
+  },
   "plugins": [
     {
       "name": "obsidian",
@@ -17,6 +19,60 @@
         "source": "github",
         "repo": "khadinakbarlabs/chrome-extension-builder-plugin"
       }
+    },
+    {
+      "name": "docker",
+      "description": "16 skills: Docker workflows: build, buildx, compose, networking, storage, security, scout, production, CI/CD, testcontainers and troubleshooting",
+      "version": "0.1.0",
+      "source": "./plugins/docker"
+    },
+    {
+      "name": "cafe",
+      "description": "7 skills: git.cafe: CLI, API, issues, pull requests, reviews, stacked PRs and admin",
+      "version": "0.1.0",
+      "source": "./plugins/cafe"
+    },
+    {
+      "name": "caveman",
+      "description": "13 skills: Caveman terse-output mode and its commit, review, compress, explore, optimize, stats and setup skills",
+      "version": "0.1.0",
+      "source": "./plugins/caveman"
+    },
+    {
+      "name": "cmux",
+      "description": "8 skills: cmux terminal multiplexer: workspaces, browser, markdown, settings, keyboard shortcuts, customization and diagnostics",
+      "version": "0.1.0",
+      "source": "./plugins/cmux"
+    },
+    {
+      "name": "paseo",
+      "description": "6 skills: Paseo agent orchestration: advisor, committee, handoff, help and plugin authoring",
+      "version": "0.1.0",
+      "source": "./plugins/paseo"
+    },
+    {
+      "name": "plannotator",
+      "description": "5 skills: Plannotator: annotate plans, review diffs and pull requests, and the plannotator inbox",
+      "version": "0.1.0",
+      "source": "./plugins/plannotator"
+    },
+    {
+      "name": "openchart",
+      "description": "OpenChart visualization skills for generating charts, tables, graphs, and sankey diagrams",
+      "version": "1.1.7",
+      "source": "./plugins/openchart"
+    },
+    {
+      "name": "opendata",
+      "description": "OpenData API skills for querying, filtering, and analyzing public datasets",
+      "version": "1.3.1",
+      "source": "./plugins/opendata"
+    },
+    {
+      "name": "opendesign",
+      "description": "Design skills for creating SVG logos, icons, and graphics",
+      "version": "1.3.2",
+      "source": "./plugins/opendesign"
     }
   ]
 }

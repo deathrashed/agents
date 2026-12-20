@@ -1,0 +1,23 @@
+{
+  "name": "caveman",
+  "version": "0.1.0",
+  "description": "13 skills: Caveman terse-output mode and its commit, review, compress, explore, optimize, stats and setup skills",
+  "author": {
+    "name": "rd"
+  },
+  "keywords": [
+    "caveman",
+    "tokens",
+    "terse"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Caveman",
+    "shortDescription": "Caveman terse-output mode and its commit, review, compress, explore, optimize, s",
+    "developerName": "rd",
+    "category": "Productivity",
+    "capabilities": [
+      "skills"
+    ]
+  }
+}

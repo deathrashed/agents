@@ -1,0 +1,23 @@
+{
+  "name": "docker",
+  "version": "0.1.0",
+  "description": "16 skills: Docker workflows: build, buildx, compose, networking, storage, security, scout, production, CI/CD, testcontainers and troubleshooting",
+  "author": {
+    "name": "rd"
+  },
+  "keywords": [
+    "docker",
+    "containers",
+    "compose"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Docker",
+    "shortDescription": "Docker workflows: build, buildx, compose, networking, storage, security, scout, ",
+    "developerName": "rd",
+    "category": "Developer Tools",
+    "capabilities": [
+      "skills"
+    ]
+  }
+}

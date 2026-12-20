@@ -1,0 +1,30 @@
+{
+  "name": "opendesign",
+  "description": "Design skills for creating SVG logos, icons, and graphics",
+  "version": "1.3.2",
+  "author": {
+    "name": "OpenData",
+    "url": "https://github.com/tryopendata"
+  },
+  "homepage": "https://github.com/tryopendata/skills",
+  "repository": "https://github.com/tryopendata/skills",
+  "license": "MIT",
+  "keywords": [
+    "opendesign",
+    "svg",
+    "design",
+    "graphics",
+    "icons",
+    "logo"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "OpenDesign",
+    "shortDescription": "Design skills for creating SVG logos, icons, and graphics",
+    "developerName": "OpenData",
+    "category": "Design",
+    "capabilities": [
+      "skills"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "paseo",
+  "displayName": "Paseo",
+  "version": "0.1.0",
+  "description": "6 skills: Paseo agent orchestration: advisor, committee, handoff, help and plugin authoring",
+  "author": {
+    "name": "rd"
+  },
+  "keywords": [
+    "paseo",
+    "agents",
+    "handoff"
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "README Visual Adaptive"
+  short_description: "Design project-specific READMEs with custom headers and motion"
+  default_prompt: "Use $rd-readme-visual-adaptive to create or restyle this project README."

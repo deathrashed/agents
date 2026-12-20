@@ -1,0 +1,13 @@
+{
+  "name": "cmux",
+  "displayName": "cmux",
+  "version": "0.1.0",
+  "description": "8 skills: cmux terminal multiplexer: workspaces, browser, markdown, settings, keyboard shortcuts, customization and diagnostics",
+  "author": {
+    "name": "rd"
+  },
+  "keywords": [
+    "cmux",
+    "terminal"
+  ]
+}

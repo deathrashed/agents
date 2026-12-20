@@ -1,0 +1,4 @@
+interface:
+  display_name: "README Visual Explicit"
+  short_description: "Build and audit READMEs in Riley's visual house style"
+  default_prompt: "Use $rd-readme-visual-explicit to audit this local project and generate a polished README.md."

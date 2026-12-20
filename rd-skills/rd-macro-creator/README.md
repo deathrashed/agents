@@ -20,7 +20,7 @@ ChatGPT/Claude/etc. generate what responses "would look like" — not what's cor
 ## Directory Layout
 
 ```
-km-macro-creator/
+rd-km-macro-creator/
 ├── SKILL.md
 ├── README.md
 ├── docs/

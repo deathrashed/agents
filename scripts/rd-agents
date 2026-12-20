@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+import argparse, difflib, fcntl, hashlib, json, os, platform, shutil, subprocess, tempfile, time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+HOME = Path.home()
+STATE = Path(os.getenv('XDG_STATE_HOME') or HOME/'.local/state')/'rd-agents'
+CONFIG = Path(os.getenv('XDG_CONFIG_HOME') or HOME/'.config')/'rd-agents'
+ACTIVE = HOME/'.agents/AGENTS.md'
+META = STATE/'selection.json'
+NAMES = ('current', 'legacy', 'minimal', 'strict', 'ecc')
+
+
+def detect(system, release, ostree):
+    if system == 'Darwin':
+        return 'macos'
+    if system == 'Linux' and release.get('ID') == 'fedora':
+        return 'fedora-atomic' if ostree or release.get('VARIANT_ID') in ('silverblue','kinoite','sericea','onyx','coreos') else 'fedora'
+    return 'common'
+
+
+def host():
+    release = {}
+    if Path('/etc/os-release').exists():
+        for line in Path('/etc/os-release').read_text().splitlines():
+            key, _, value = line.partition('=')
+            release[key] = value.strip('"')
+    return detect(platform.system(), release, Path('/run/ostree-booted').exists())
+
+
+def validate(data):
+    if not data.strip() or b'\0' in data:
+        raise SystemExit('Empty or binary instructions')
+    data.decode('utf-8')
+    return data
+
+
+def source(name):
+    private = CONFIG/'profiles'/name/'AGENTS.md'
+    return private if private.exists() else ROOT/'profiles'/name/'AGENTS.md'
+
+
+def compose(name):
+    files = [ROOT/'platforms/common/instructions.md', source(name)]
+    if host() != 'common':
+        files.append(ROOT/'platforms'/host()/'instructions.md')
+    if (CONFIG/'local.md').exists():
+        files.append(CONFIG/'local.md')
+    return b'\n\n'.join(validate(f.read_bytes()).strip() for f in files) + b'\n'
+
+
+def atomic(path, data):
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if path.is_symlink():
+        raise SystemExit(f'Refusing symlink {path}')
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
+        tmp.write(data)
+        tmp.flush()
+        os.fsync(tmp.fileno())
+    try:
+        os.replace(tmp.name, path)
+    finally:
+        Path(tmp.name).unlink(missing_ok=True)
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest() if data is not None else None
+
+
+def install():
+    exe = HOME/'.local/bin/rd-agents'
+    exe.parent.mkdir(parents=True, exist_ok=True)
+    if exe.resolve() != Path(__file__).resolve():
+        exe.symlink_to(Path(__file__).resolve())
+    if not META.exists():
+        original = validate(ACTIVE.read_bytes()) if ACTIVE.exists() else None
+        snap = CONFIG/'profiles/current/AGENTS.md'
+        if original and not snap.exists():
+            atomic(snap, original)
+        if original and snap.read_bytes() != original:
+            raise SystemExit('Existing private profile differs. Reconcile before installing.')
+        atomic(META,json.dumps(dict(name='current',sha=digest(original),history=[])).encode())
+        if original is None:
+            change('current',False)
+    print(exe, 'installed. Include ~/.local/bin in PATH.')
+
+
+def selection():
+    if not META.exists():
+        raise SystemExit('Run install first')
+    return json.loads(META.read_text())
+
+
+def change(name, dry):
+    m = selection()
+    old = ACTIVE.read_bytes() if ACTIVE.exists() else None
+    if ACTIVE.is_symlink() or digest(old) != m['sha']:
+        raise SystemExit('Active instructions changed or symlinked. Reconcile manually before switching.')
+    history = m['history']
+    if name is None:
+        if not history:
+            raise SystemExit('No previous profile')
+        entry = history.pop()
+        name = entry['name']
+        data = validate((STATE/'backups'/entry['file']).read_bytes())
+        if digest(data) != entry['sha']:
+            raise SystemExit('Backup integrity check failed')
+    else:
+        data = compose(name)
+        if old is not None and (old != data or name != m['name']):
+            history.append(dict(name=m['name'],file=str(time.time_ns())+'.md',sha=digest(old)))
+    if dry:
+        return compare(old or b'',data,'active',name)
+    if old is not None:
+        filename = history[-1]['file'] if history and history[-1]['sha']==digest(old) and not (STATE/'backups'/history[-1]['file']).exists() else str(time.time_ns())+'.md'
+        atomic(STATE/'backups'/filename,old)
+    atomic(ACTIVE,data)
+    try:
+        atomic(META,json.dumps(dict(name=name,sha=digest(data),history=history)).encode())
+    except BaseException:
+        if old is None:
+            ACTIVE.unlink()
+        else:
+            atomic(ACTIVE,old)
+        raise
+    print('Active:',name,'on',host())
+
+
+def compare(a,b,left,right):
+    print(''.join(difflib.unified_diff(a.decode().splitlines(True),b.decode().splitlines(True),fromfile=left,tofile=right)),end='')
+
+
+def main():
+    parser = argparse.ArgumentParser(description='Manage per-machine global instructions')
+    commands = parser.add_subparsers(dest='cmd',required=True)
+    for cmd in ('install','list','doctor','status','sync','verify'):
+        commands.add_parser(cmd)
+    for cmd in ('use','rollback'):
+        sub = commands.add_parser(cmd)
+        if cmd=='use':
+            sub.add_argument('name',choices=NAMES)
+        sub.add_argument('--dry-run',action='store_true')
+    diff = commands.add_parser('diff')
+    for side in ('left','right'):
+        diff.add_argument(side,choices=NAMES)
+    args = parser.parse_args()
+    os.umask(0o077)
+    STATE.mkdir(parents=True,exist_ok=True)
+    with (STATE/'lock').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        cmd = args.cmd
+        if cmd=='install':
+            return install()
+        if cmd=='list':
+            for n in NAMES:
+                print(n,source(n))
+            return
+        if cmd=='doctor':
+            print(host(),platform.machine(),platform.release())
+            for tool in ('python3','git','magpie','codex','claude','gemini','opencode','brew','dnf','rpm-ostree','bootc','podman','docker','colima','orb','systemctl','launchctl'):
+                print(tool,shutil.which(tool) or 'unavailable')
+            for n in NAMES:
+                print(n,len(compose(n)),'bytes')
+            print('active',ACTIVE,'symlink',ACTIVE.is_symlink(),'installed',META.exists())
+            return
+        if cmd=='diff':
+            return compare(compose(args.left),compose(args.right),args.left,args.right)
+        if cmd in ('use','rollback'):
+            return change(getattr(args,'name',None),args.dry_run)
+        m = selection()
+        data = ACTIVE.read_bytes()
+        clean = digest(data)==m['sha']
+        print(m['name'],host(),'clean' if clean else 'local edits','matches composition' if data==compose(m['name']) else 'composition differs',len(m['history']),'rollback steps')
+        if cmd=='sync':
+            if not clean or ACTIVE.is_symlink():
+                raise SystemExit('Resolve active file drift first')
+            subprocess.run(['magpie','library','sync'],check=True)
+        if cmd in ('verify','sync'):
+            for path in [Path(os.getenv('CODEX_HOME') or HOME/'.codex')/'AGENTS.md',HOME/'.claude/CLAUDE.md',HOME/'.gemini/GEMINI.md',Path(os.getenv('XDG_CONFIG_HOME') or HOME/'.config')/'opencode/AGENTS.md']:
+                print(path,'content present' if path.is_file() and data.strip() in path.read_bytes() else 'unverified')
+
+
+if __name__=='__main__':
+    main()

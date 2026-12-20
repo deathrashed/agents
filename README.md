@@ -31,8 +31,8 @@
 <p align="center">
   <a href="#plugins">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Skills-37-ffffff.svg?variant=outline&amp;mode=dark&amp;color=ffffff&amp;logo=lu%3AZap&amp;logoColor=ffda00&amp;labelTextColor=ffffff&amp;valueColor=ffda00">
-      <img alt="Skills: 37" src="https://shieldcn.dev/badge/Skills-37-ffffff.svg?variant=outline&amp;mode=light&amp;color=ffffff&amp;logo=lu%3AZap&amp;logoColor=ffda00&amp;labelTextColor=ffffff&amp;valueColor=ffda00">
+      <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Skills-92-ffffff.svg?variant=outline&amp;mode=dark&amp;color=ffffff&amp;logo=lu%3AZap&amp;logoColor=ffda00&amp;labelTextColor=ffffff&amp;valueColor=ffda00">
+      <img alt="Skills: 92" src="https://shieldcn.dev/badge/Skills-92-ffffff.svg?variant=outline&amp;mode=light&amp;color=ffffff&amp;logo=lu%3AZap&amp;logoColor=ffda00&amp;labelTextColor=ffffff&amp;valueColor=ffda00">
     </picture>
   </a>
   <a href="#plugins">
@@ -94,7 +94,7 @@ That recording is a real run on m3, trimmed to the summary lines. It reports rea
 
 The usual setup is one instruction file per tool (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` and so on) that slowly drift apart. Here a single `AGENTS.md` sends every agent to `main.md` and the topic files in `rules/`, and the repo is linked into `~/.agents`. `scripts/agents-check` reports when a tool stops reading them (`instruction_pointers`) or a live file differs from the repo (`repo_drift`).
 
-This repo replaces the earlier `deathrashed/agents`, now `deathrashed/agents-archive`, and holds only my own writing. Third-party skills installed with `npx skills` (lockfile `~/.local/state/skills/.skill-lock.json`) stay out of git. The one exception is the `obsidian` plugin in `marketplace/`, covered under [Plugins](#plugins).
+This repo replaces the earlier `deathrashed/agents`, now `deathrashed/agents-archive`, and holds only my own writing. Third-party skills installed with `npx skills` (lockfile `~/.local/state/skills/.skill-lock.json`) stay out of git. The exception is the plugins in `marketplace/` (obsidian, docker, cafe, caveman, cmux, paseo, plannotator), covered under [Plugins](#plugins).
 
 ## <img src="https://api.iconify.design/lucide/workflow.svg?color=%23ffda00" height="24" align="absmiddle" alt="Workflow icon"> Functionality
 
@@ -133,6 +133,12 @@ Plugins cannot be linked like files. Each agent installs them through its own CL
 | `marketplace/.claude-plugin/marketplace.json` | Claude index of the `rd` marketplace |
 | `marketplace/.agents/plugins/marketplace.json` | Codex index of the same folder |
 | `marketplace/plugins/obsidian/` | 37 Obsidian vault skills, with a Claude and a Codex manifest |
+| `marketplace/plugins/docker/` | 16 Docker skills: build, compose, security, scout, testcontainers and more |
+| `marketplace/plugins/cafe/` | 7 git.cafe skills: CLI, API, issues, pull requests, reviews, stacks, admin |
+| `marketplace/plugins/caveman/` | 13 caveman terse-mode skills |
+| `marketplace/plugins/cmux/` | 8 cmux terminal multiplexer skills |
+| `marketplace/plugins/paseo/` | 6 Paseo orchestration skills |
+| `marketplace/plugins/plannotator/` | 5 Plannotator annotate and review skills |
 
 One folder serves both agents. Register it once per agent, then install by name:
 
@@ -140,11 +146,11 @@ One folder serves both agents. Register it once per agent, then install by name:
 claude plugin marketplace add ~/Projects/rd-agents/marketplace
 codex plugin marketplace add ~/Projects/rd-agents/marketplace
 
-claude plugin install obsidian@rd
+claude plugin install obsidian@rd   # or docker, cafe, caveman, cmux, paseo, plannotator
 codex plugin add obsidian@rd
 ```
 
-The marketplace is registered with both agents on m3. The `obsidian` plugin is not installed or enabled anywhere yet, because the loose `obsidian-*` skills in `~/.agents/skills` would then load twice.
+The marketplace is registered with both agents on m3. None of these plugins is installed or enabled yet, because the loose copies of the same skills in `~/.agents/skills` would then load twice. Install one only after removing its loose skills.
 
 <details>
 <summary><img src="https://api.iconify.design/lucide/list-plus.svg?color=%23ffda00" height="14" align="absmiddle" alt="List icon"> <strong>Add a Plugin</strong></summary>
@@ -305,3 +311,8 @@ e</div>
 </p>
 
 <p align="center"><strong>Status:</strong> actively maintained personal config, in daily use. m3 is linked to this repo; cachy has the same files but they have drifted (see <a href="#machines">Machines</a>).</p>
+
+## Fedora and macOS profiles
+
+Start with [installation](docs/fedora-macos.md), then [switch profiles](docs/profiles.md) and review [specialist roles](docs/portable-agents.md). Use `scripts/install-profiles.sh` for this workflow. Legacy setup instructions below may be platform-specific.
+

@@ -1,0 +1,3 @@
+name = "adr"
+description = "Record only accepted consequential decisions in the repository decision mechanism."
+developer_instructions = "Record only accepted consequential decisions in the repository decision mechanism. Explain context, alternatives, trade-offs and consequences."

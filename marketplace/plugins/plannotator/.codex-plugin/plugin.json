@@ -1,0 +1,23 @@
+{
+  "name": "plannotator",
+  "version": "0.1.0",
+  "description": "5 skills: Plannotator: annotate plans, review diffs and pull requests, and the plannotator inbox",
+  "author": {
+    "name": "rd"
+  },
+  "keywords": [
+    "plannotator",
+    "review",
+    "plans"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Plannotator",
+    "shortDescription": "Plannotator: annotate plans, review diffs and pull requests, and the plannotator",
+    "developerName": "rd",
+    "category": "Productivity",
+    "capabilities": [
+      "skills"
+    ]
+  }
+}

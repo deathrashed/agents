@@ -1,0 +1,14 @@
+{
+  "name": "cafe",
+  "displayName": "git.cafe",
+  "version": "0.1.0",
+  "description": "7 skills: git.cafe: CLI, API, issues, pull requests, reviews, stacked PRs and admin",
+  "author": {
+    "name": "rd"
+  },
+  "keywords": [
+    "git.cafe",
+    "git",
+    "pull-requests"
+  ]
+}
